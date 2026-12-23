@@ -16,13 +16,14 @@ import { useActiveStage } from "../hooks/useActiveStage";
 
 const ROSE = { night: "#1f0a15", day: "#ffe8ec", light: "#d9486a" };
 
+// `glow: 0` : pas de rond derrière cette section.
 const THEMES = {
   accueil: { ...ROSE, x: 74, y: 53, size: 1.1 },
   liste: { ...ROSE, x: 102, y: 8, size: 0.7, glow: 0.28 },
-  apropos: { ...ROSE, x: 102, y: 6, size: 0.7, glow: 0.28 },
-  services: { ...ROSE, x: 100, y: 0, size: 0.6, glow: 0.28 },
+  apropos: { ...ROSE, x: 90, y: 30, size: 0.6, glow: 0 },
+  services: { ...ROSE, x: 100, y: 50, size: 0.6, glow: 0 },
   collaborer: { ...ROSE, x: 102, y: 100, size: 0.7, glow: 0.28 },
-  competences: { ...ROSE, x: -4, y: 104, size: 0.7, glow: 0.28 },
+  competences: { ...ROSE, x: 90, y: 50, size: 0.6, glow: 0 },
   parcours: { ...ROSE, x: 50, y: 100, size: 1, glow: 0.28 },
   temoignages: { ...ROSE, x: 96, y: 60, size: 0.8, glow: 0.28 },
   contact: { ...ROSE, x: 88, y: 40, size: 0.9, glow: 0.28 },

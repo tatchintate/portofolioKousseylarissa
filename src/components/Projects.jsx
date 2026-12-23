@@ -15,7 +15,11 @@ function ProjectScene({ project }) {
         tabIndex={-1}
         aria-hidden="true"
         className="scene-visual"
-        style={{ "--light": project.theme.light }}
+        style={{
+          "--light": project.theme.light,
+          "--x": project.theme.x,
+          "--y": project.theme.y,
+        }}
       >
         <img
           src={`/img/projets/${project.id}.webp`}

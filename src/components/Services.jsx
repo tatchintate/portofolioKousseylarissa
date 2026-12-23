@@ -9,7 +9,7 @@ export default function Services() {
       id="services"
       data-stage="services"
       aria-labelledby="services-titre"
-      className="page pt-24 pb-8"
+      className="page full-bleed pt-24 pb-8"
     >
       <h2 id="services-titre" className="section-title">
         {t.services.title}

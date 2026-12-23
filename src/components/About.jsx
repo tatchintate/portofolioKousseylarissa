@@ -22,7 +22,7 @@ export default function About() {
       id="apropos"
       data-stage="apropos"
       aria-labelledby="apropos-titre"
-      className="page pt-24 pb-12"
+      className="page band pt-24 pb-12"
     >
       <h2 id="apropos-titre" className="section-title">
         {about.title}

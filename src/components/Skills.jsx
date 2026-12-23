@@ -30,7 +30,7 @@ export default function Skills() {
       id="competences"
       data-stage="competences"
       aria-labelledby="competences-titre"
-      className="page skills"
+      className="page band skills"
     >
       <div>
         <h2 id="competences-titre" className="section-title">

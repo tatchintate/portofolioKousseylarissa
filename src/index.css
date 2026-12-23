@@ -63,6 +63,28 @@
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
+  /* Fond opaque sur toute la largeur : le rond ne passe pas derrière la section. */
+  .band,
+  .full-bleed {
+    background: var(--ground);
+    box-shadow: 0 0 0 100vmax var(--ground);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* À propos et compétences : un fond à part. */
+  .band {
+    --ground: #3b1228;
+  }
+
+  /* Évite un filet visible à la jonction des deux sections. */
+  .band + .band {
+    margin-top: -1px;
+  }
+
+  :root[data-mode="light"] .band {
+    --ground: #fffafb;
+  }
+
   .skip-link {
     position: fixed;
     top: -5rem;
@@ -329,7 +351,7 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
-    padding-block: 5rem 3rem;
+    padding-block: 5rem 6rem;
   }
 
   .skill-field {
@@ -631,11 +653,11 @@
       content: "";
       position: absolute;
       z-index: -1;
-      left: 50%;
-      top: 50%;
-      width: 82%;
+      left: calc(50% + (var(--x) - 75) * 1.6%);
+      top: calc(46% + (var(--y) - 50) * 0.8%);
+      width: 56%;
       aspect-ratio: 1;
-      translate: -50% -54%;
+      translate: -50% -50%;
       border-radius: 50%;
       background: var(--light);
       opacity: 0.6;
@@ -670,7 +692,7 @@
 
     .skills {
       display: block;
-      padding-block: 6rem 1rem;
+      padding-block: 5rem 4rem;
     }
 
     .skill-field {

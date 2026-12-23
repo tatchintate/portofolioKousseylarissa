@@ -13,7 +13,7 @@ export default function Spotlight({ theme }) {
         "--x": theme.x,
         "--y": theme.y,
         "--size": theme.size,
-        // Intensité : 0.6 derrière une image, à baisser quand du texte passe dessus.
+        // Intensité : 0.6 derrière une image, moins sous du texte, 0 pour le masquer.
         "--glow": theme.glow ?? 0.6,
       }}
     >
