@@ -13,9 +13,20 @@ npm run lint
 
 ## Modifier le contenu
 
-Tous les textes, projets et liens sont dans `src/data/index.js`.
+- `src/data/index.js` : liens, projets, couleurs, témoignages, coordonnées.
+- `src/data/fr.js` et `src/data/en.js` : tous les textes. Garder la même structure dans les deux.
 
-- **Ajouter un projet** : ajouter une entrée à `projects`, puis déposer deux captures dans
-  `public/img/projets/` : `<id>.webp` (1440 × 900) et `<id>-mobile.webp` (480 × 1039).
-- **Couleurs d'un projet** : dans `theme`, `night` est la couleur de la page et `light` celle du projecteur.
-- **CV** : déposer le PDF dans `public/` et renseigner `cvUrl`. Le bouton apparaît alors dans « Parcours ».
+**Ajouter un projet** : une entrée dans `projects` (index.js), ses textes dans fr.js et en.js, puis :
+
+- `public/img/projets/<id>.webp` et `<id>-mobile.webp` : captures de l'accueil ;
+- `public/img/projets/<id>-d1.webp` à `-d3.webp` (1440 × 900), `-m1.webp` et `-m2.webp` (600 × 1298) ;
+- `public/video/<id>.mp4` : visite filmée, 1280 × 800, sans son.
+
+**Ajouter un témoignage** : compléter `testimonials` dans index.js. N'y mettre que de vrais avis.
+
+**CV** : déposer le PDF dans `public/` et renseigner `cvUrl`.
+
+## Hébergement
+
+Les pages `/projets/...` sont gérées par React Router. `public/_redirects` s'en charge sur Netlify ;
+ailleurs, rediriger toutes les adresses vers `index.html`.

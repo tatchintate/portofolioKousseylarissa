@@ -1,45 +1,26 @@
-import { useState } from "react";
-import Contact from "./components/Contact";
+import { Route, Routes } from "react-router";
 import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Journey from "./components/Journey";
-import Navbar from "./components/Navbar";
-import Projects from "./components/Projects";
-import Spotlight from "./components/Spotlight";
-import { projects } from "./data/index.js";
-import { useActiveStage } from "./hooks/useActiveStage";
+import { usePreferences } from "./context/preferences.js";
 import { usePointerDrift } from "./hooks/usePointerDrift";
-
-const ROSE = { night: "#1f0a15", light: "#d9486a" };
-
-const THEMES = {
-  accueil: { ...ROSE, x: 72, y: 52, size: 1.12 },
-  liste: { ...ROSE, x: 100, y: 10, size: 0.8 },
-  parcours: { ...ROSE, x: 50, y: 100, size: 1 },
-  contact: { ...ROSE, x: 84, y: 24, size: 1.1 },
-  ...Object.fromEntries(projects.map(({ id, theme }) => [id, theme])),
-};
-
-const SECTIONS = ["accueil", "parcours", "contact"];
+import { useScrollToRoute } from "./hooks/useScrollToRoute";
+import Home from "./pages/Home";
+import ProjectPage from "./pages/ProjectPage";
 
 export default function App() {
-  const [view, setView] = useState("scenes");
-  const stage = useActiveStage(view);
+  const { t } = usePreferences();
   usePointerDrift();
+  useScrollToRoute();
 
   return (
     <>
-      <a href="#projets" className="skip-link">
-        Aller aux projets
+      <a href="#contenu" className="skip-link">
+        {t.nav.skip}
       </a>
-      <Spotlight theme={THEMES[stage]} />
-      <Navbar section={SECTIONS.includes(stage) ? stage : "projets"} />
-      <main>
-        <Hero />
-        <Projects view={view} onViewChange={setView} stage={stage} />
-        <Journey />
-        <Contact />
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projets/:id" element={<ProjectPage />} />
+        <Route path="*" element={<ProjectPage />} />
+      </Routes>
       <Footer />
     </>
   );

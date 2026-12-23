@@ -1,26 +1,25 @@
+import { usePreferences } from "../context/preferences.js";
 import { contacts, profile } from "../data/index.js";
 
 export default function Contact() {
+  const { t } = usePreferences();
   return (
     <section
       id="contact"
       data-stage="contact"
       aria-labelledby="contact-titre"
-      className="page flex min-h-svh flex-col justify-center pt-28 pb-16"
+      className="page py-24"
     >
       <h2 id="contact-titre" className="section-title">
-        Parlons de votre projet
+        {t.contact.title}
       </h2>
-      <p className="mt-5 max-w-[34rem] text-lg md:text-xl">
-        Une mission, un poste ou une idée à cadrer&nbsp;: écrivez-moi, en français ou
-        en anglais.
-      </p>
+      <p className="mt-4 max-w-[34rem] text-lg">{t.contact.text}</p>
 
       <a href={`mailto:${profile.email}`} className="contact-mail">
         {profile.email}
       </a>
 
-      <ul className="mt-12 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-10 grid gap-3 sm:grid-cols-3">
         {contacts.map((contact) => {
           const Icon = contact.icon;
           return (
@@ -29,12 +28,12 @@ export default function Contact() {
                 href={contact.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-4 rounded-2xl bg-night/70 p-5 transition-colors hover:bg-night"
+                className="flex items-center gap-4 rounded-2xl border border-ink/25 bg-ground/85 p-5 transition-colors hover:border-ink"
               >
                 <Icon aria-hidden="true" className="shrink-0 text-3xl" />
                 <span>
                   <span className="block font-semibold">{contact.label}</span>
-                  <span className="block text-blush/85">{contact.value}</span>
+                  <span className="block text-ink/85">{contact.value}</span>
                 </span>
               </a>
             </li>
