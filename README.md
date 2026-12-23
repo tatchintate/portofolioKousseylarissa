@@ -1,16 +1,21 @@
-# React + Vite
+# Portfolio de Larissa Koussey
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site monopage en React 19, Vite 8 et Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # développement
+npm run build    # version de production dans dist/
+npm run lint
+```
 
-## React Compiler
+## Modifier le contenu
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Tous les textes, projets et liens sont dans `src/data/index.js`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Ajouter un projet** : ajouter une entrée à `projects`, puis déposer deux captures dans
+  `public/img/projets/` : `<id>.webp` (1440 × 900) et `<id>-mobile.webp` (480 × 1039).
+- **Couleurs d'un projet** : dans `theme`, `night` est la couleur de la page et `light` celle du projecteur.
+- **CV** : déposer le PDF dans `public/` et renseigner `cvUrl`. Le bouton apparaît alors dans « Parcours ».

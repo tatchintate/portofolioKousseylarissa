@@ -1,16 +1,9 @@
-import { motion } from "framer-motion";
+import { profile } from "../data/index.js";
 
 export default function Footer() {
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: 0.4 }}
-    >
-      <div className="py-6 text-center text-sm text-muted">
-        Design & Développement : Larissa KOUSSEY
-      </div>
-    </motion.footer>
+    <footer className="page relative pb-8 text-blush/85">
+      Conçu et développé par {profile.name} {profile.lastname}.
+    </footer>
   );
 }
