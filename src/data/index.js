@@ -1,4 +1,19 @@
-import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import {
+  FaBullhorn,
+  FaCode,
+  FaDesktop,
+  FaEnvelope,
+  FaGithub,
+  FaLaptopCode,
+  FaLinkedin,
+  FaPenNib,
+  FaShieldAlt,
+  FaShoppingBag,
+  FaStore,
+  FaTools,
+  FaVideo,
+  FaWhatsapp,
+} from "react-icons/fa";
 import {
   SiBootstrap,
   SiCss,
@@ -31,8 +46,10 @@ export const profile = {
 
 /** Sections du menu et du pied de page. `text` renvoie à `nav` dans fr.js et en.js. */
 export const sections = [
+  { id: "apropos", text: "about" },
   { id: "competences", text: "skills" },
   { id: "projets", text: "projects" },
+  { id: "services", text: "services" },
   { id: "parcours", text: "journey" },
   { id: "temoignages", text: "testimonials" },
   { id: "contact", text: "contact" },
@@ -157,6 +174,23 @@ export const skills = [
   },
 ];
 
+// Textes : `services.items.<id>`. `project` : la réalisation donnée en exemple.
+export const services = [
+  { id: "app", icon: FaLaptopCode, project: "lifesave" },
+  { id: "shop", icon: FaStore, project: "marketown" },
+  { id: "figma", icon: FaPenNib, project: "tototte" },
+  { id: "landing", icon: FaDesktop, project: "spending" },
+  { id: "care", icon: FaTools },
+];
+
+export const aboutIcons = {
+  code: FaCode,
+  content: FaVideo,
+  shop: FaShoppingBag,
+  security: FaShieldAlt,
+  marketing: FaBullhorn,
+};
+
 // Textes de chaque projet : `projects.items.<id>` dans fr.js et en.js.
 // theme : `night` et `day` = couleur de la page en mode sombre et clair,
 // `light` = couleur du projecteur, `x` et `y` = sa position en % de l'écran, `size` = son échelle.
@@ -202,7 +236,7 @@ export const projects = [
 ];
 
 // Vrais témoignages uniquement. Tant que la liste est vide, la section invite à en laisser un.
-// { name: "Prénom Nom", role: { fr: "…", en: "…" }, quote: { fr: "…", en: "…" } }
+// Chaque avis reste dans sa langue d'origine : { name: "Prénom Nom", role: "Poste", lang: "fr", quote: "…" }
 export const testimonials = [];
 
 const whatsapp = "https://wa.me/2290153934771";
@@ -233,6 +267,9 @@ export const emailContact = {
   href: `mailto:${profile.email}`,
   icon: FaEnvelope,
 };
+
+export const mailUrl = (subject, body = "") =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export const whatsappUrl = (message) =>
   `${whatsapp}?text=${encodeURIComponent(message)}`;

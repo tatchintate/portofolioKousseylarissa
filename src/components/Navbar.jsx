@@ -31,7 +31,7 @@ export default function Navbar({ section }) {
                     to={`/#${link.id}`}
                     onClick={() => setOpen(false)}
                     aria-current={current ? "true" : undefined}
-                    className={`block rounded-full px-4 py-2 whitespace-nowrap transition-colors ${
+                    className={`block rounded-full px-3.5 py-2 whitespace-nowrap transition-colors ${
                       current ? "bg-ink text-ground" : "hover:bg-ink/15"
                     }`}
                   >
@@ -77,7 +77,7 @@ export default function Navbar({ section }) {
             aria-expanded={open}
             aria-controls="menu"
             aria-label={open ? t.nav.close : t.nav.open}
-            className="grid size-10 cursor-pointer place-items-center rounded-full bg-ink text-ground lg:hidden"
+            className="grid size-10 cursor-pointer place-items-center rounded-full bg-ink text-ground xl:hidden"
           >
             {open ? <FaTimes /> : <FaBars />}
           </button>

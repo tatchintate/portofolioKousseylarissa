@@ -13,6 +13,8 @@ export default function Spotlight({ theme }) {
         "--x": theme.x,
         "--y": theme.y,
         "--size": theme.size,
+        // Intensité : 0.6 derrière une image, à baisser quand du texte passe dessus.
+        "--glow": theme.glow ?? 0.6,
       }}
     >
       <div className="drift">

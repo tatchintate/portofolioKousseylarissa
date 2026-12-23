@@ -2,6 +2,8 @@ export default {
   meta: { title: "Larissa Koussey, full-stack developer in Benin" },
   nav: {
     label: "Main navigation",
+    about: "About",
+    services: "Services",
     projects: "Projects",
     skills: "Skills",
     journey: "Experience",
@@ -35,6 +37,9 @@ export default {
     onPhone: "on a phone",
     items: {
       lifesave: {
+        context: "Personal project",
+        need: "By the time a blood shortage shows, stocks are already empty and compatible donors are told too late.",
+        answer: "LifeSave predicts shortages by hospital and blood type, then alerts the right donors before stocks run out.",
         kind: "Blood shortage prevention",
         summary:
           "An app that predicts blood shortages by hospital and blood type, and alerts compatible donors before stocks run out.",
@@ -52,6 +57,9 @@ export default {
         ],
       },
       marketown: {
+        context: "Personal project",
+        need: "Merchants who want to sell online don't always have the skills or the time to build a website.",
+        answer: "MarketOwn gives them a store that is ready to sell, and one place to follow products, orders and profits.",
         kind: "Online store builder",
         summary:
           "A platform where merchants create their online store and sell across Africa.",
@@ -68,6 +76,9 @@ export default {
         ],
       },
       tototte: {
+        context: "FigmaToCode challenge",
+        need: "Turning a highly visual design, full of videos and images, into a page that stays fast on phones.",
+        answer: "A faithful page with a configurator and a cart, whose media are lighter and loaded at the right time.",
         kind: "Product page, FigmaToCode challenge",
         summary:
           "The sales page for a fictional “made in France” pacifier, faithful to its Figma design, with a configurator and a cart.",
@@ -80,6 +91,9 @@ export default {
         captions: ["The flavours", "The configurator", "The cart"],
       },
       spending: {
+        context: "FigmaToCode challenge",
+        need: "Reproducing a Figma design faithfully and keeping it readable on every screen size.",
+        answer: "A landing page in HTML and Tailwind CSS, built section by section.",
         kind: "Expense management, FigmaToCode challenge",
         summary:
           "The landing page of a business expense tool, built from a Figma design.",
@@ -91,6 +105,9 @@ export default {
         captions: ["The benefits", "The steps", "The time saved"],
       },
       monito: {
+        context: "FigmaToCode challenge",
+        need: "Going from a Figma design to a real shop where people browse and choose a pet.",
+        answer: "A complete React site, with a catalogue, detailed pages and reusable components.",
         kind: "Pet adoption, FigmaToCode challenge",
         summary:
           "A shop for adopting a pet: catalogue, pet pages and full navigation, based on a Figma design.",
@@ -103,6 +120,9 @@ export default {
         captions: ["The catalogue", "A pet's page", "The call to adopt"],
       },
       larishop: {
+        context: "My business",
+        need: "Selling my products without relying only on messages and social media.",
+        answer: "A shop where customers browse the catalogue, fill their cart and track their order.",
         kind: "My personalised gift shop",
         summary:
           "My own online shop. I sell personalised items: jewellery, gifts, clothing, water bottles and baby products.",
@@ -119,14 +139,43 @@ export default {
     back: "All projects",
     visit: "Open the live site",
     code: "Read the code",
+    context: "Context",
+    need: "The need",
+    answer: "The answer",
+    enlarge: "Enlarge",
+    close: "Close",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    similar: "A project like this one?",
+    similarAction: "Talk to me about it",
+    similarMessage: "Hello Larissa, I'd like to discuss a project similar to ",
     videoLabel: "Video tour of the site",
     play: "Play the video",
     pause: "Pause",
     about: "What it had to get right",
-    tools: "At a glance",
+    tools: "What's inside",
     screens: "The site in pictures",
     next: "Next project",
     notFound: "This page doesn't exist.",
+  },
+  about: {
+    title: "About",
+    lead: "I'm Larissa, a developer in Benin, and I love seeing an idea become something people use.",
+    text: [
+      "I split my time between code and my online shop. One teaches me how to build, the other how to listen to the people I build for.",
+      "I'm thorough and curious, and I would rather solve a real problem than add one more feature.",
+    ],
+    likesTitle: "What I love",
+    likes: [
+      { id: "code", title: "Front-end", text: "Refining an interface until it feels obvious." },
+      { id: "content", title: "Content creation", text: "Telling, showing and explaining what I do." },
+      { id: "shop", title: "Entrepreneurship", text: "Launching products and running my shop, Lari SHOP." },
+    ],
+    nextTitle: "What I want to learn",
+    next: [
+      { id: "security", title: "Cybersecurity", text: "I'd like to continue my studies in this field, to build safer applications." },
+      { id: "marketing", title: "Digital marketing", text: "I plan to take a course, to better promote what I create." },
+    ],
   },
   skills: {
     title: "What I can do",
@@ -136,6 +185,31 @@ export default {
       "Then the rest: going live, and selling. I also create and market my own digital products.",
     ],
     languages: "I work in French, and in English at an intermediate level.",
+  },
+  services: {
+    title: "Services",
+    proof: "See an example",
+    items: {
+      app: { title: "Custom web application", text: "A tool designed for your business: accounts, roles and dashboards, with React and Laravel." },
+      shop: { title: "Online shop", text: "Catalogue, cart and order tracking. I run one myself." },
+      figma: { title: "From Figma to website", text: "Your design becomes a faithful website, on phones and computers." },
+      landing: { title: "Showcase site or sales page", text: "A clear, fast presentation that makes people want to write to you." },
+      care: { title: "Maintenance and improvements", text: "Fixes, updates and new features for a site that is already live." },
+    },
+  },
+  work: {
+    title: "How to work with me",
+    ways: [
+      { title: "A complete project", text: "You have an idea or a need. We agree on what has to be done, then I build it all the way to launch.", ideal: "For a new site, a shop or a redesign." },
+      { title: "Support for your team", text: "I join your team to move the front-end or Laravel work forward, with your tools and habits.", ideal: "For an agency or a team with too much on its plate." },
+      { title: "Ongoing care", text: "I keep your site in shape: fixes, updates and improvements as your needs change.", ideal: "For a site that is already live." },
+    ],
+    customTitle: "A custom project?",
+    customText: "Describe what you need in a few lines, even if it's still vague.",
+    byWhatsapp: "Describe my project on WhatsApp",
+    byEmail: "Send an email",
+    message: "Hello Larissa, I'd like to talk to you about a custom project: ",
+    subject: "A custom project",
   },
   journey: {
     title: "Experience",
@@ -181,12 +255,19 @@ export default {
   },
   testimonials: {
     title: "Testimonials",
-    invite: "Have we worked together?",
-    inviteText:
-      "Tell me in a few words how it went. With your permission, your review will appear here.",
-    byWhatsapp: "Write on WhatsApp",
-    byEmail: "Send an email",
-    message: "Hello Larissa, here is my testimonial for your portfolio: ",
+    invite: "Have you worked with me?",
+    inviteText: "Your feedback helps future clients decide. I publish it here, exactly as you wrote it.",
+    leave: "Leave a testimonial",
+    close: "Close",
+    name: "Your name",
+    role: "Your role or our project (optional)",
+    message: "Your review",
+    consent: "I agree to my name and review being published on this site.",
+    how: "Your review opens in WhatsApp or your email app, ready to send.",
+    byWhatsapp: "Send with WhatsApp",
+    byEmail: "Send by email",
+    intro: "Hello Larissa, here is my testimonial for your portfolio.",
+    agreed: "I agree to it being published on your site.",
     subject: "Testimonial for your portfolio",
   },
   contact: {

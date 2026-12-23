@@ -2,6 +2,8 @@ export default {
   meta: { title: "Larissa Koussey, développeuse full stack au Bénin" },
   nav: {
     label: "Navigation principale",
+    about: "À propos",
+    services: "Services",
     projects: "Projets",
     skills: "Compétences",
     journey: "Parcours",
@@ -35,6 +37,9 @@ export default {
     onPhone: "sur téléphone",
     items: {
       lifesave: {
+        context: "Projet personnel",
+        need: "Quand une pénurie de sang se voit, le stock est déjà vide et les donneurs compatibles sont prévenus trop tard.",
+        answer: "LifeSave prévoit les pénuries par hôpital et par groupe sanguin, puis alerte les bons donneurs avant la rupture.",
         kind: "Prévention des pénuries de sang",
         summary:
           "Une application qui anticipe les pénuries de sang par hôpital et par groupe sanguin, et alerte les donneurs compatibles avant la rupture de stock.",
@@ -52,6 +57,9 @@ export default {
         ],
       },
       marketown: {
+        context: "Projet personnel",
+        need: "Un commerçant qui veut vendre en ligne n'a pas toujours les compétences ni le temps de créer un site.",
+        answer: "MarketOwn lui donne une boutique prête à vendre, et un seul endroit pour suivre produits, commandes et bénéfices.",
         kind: "Création de boutiques en ligne",
         summary:
           "Une plateforme avec laquelle les commerçants créent leur boutique en ligne et vendent partout en Afrique.",
@@ -68,6 +76,9 @@ export default {
         ],
       },
       tototte: {
+        context: "Défi FigmaToCode",
+        need: "Transformer une maquette très visuelle, riche en vidéos et en images, en une page qui reste rapide sur téléphone.",
+        answer: "Une page fidèle, avec un configurateur et un panier, dont les médias sont allégés et chargés au bon moment.",
         kind: "Page produit, défi FigmaToCode",
         summary:
           "La page de vente d'une tétine fictive «\u00a0made in France\u00a0», fidèle à sa maquette Figma, avec un configurateur et un panier.",
@@ -80,6 +91,9 @@ export default {
         captions: ["Les saveurs", "Le configurateur", "Le panier"],
       },
       spending: {
+        context: "Défi FigmaToCode",
+        need: "Reproduire fidèlement un design Figma et le rendre lisible sur toutes les tailles d'écran.",
+        answer: "Une page d'accueil en HTML et Tailwind CSS, construite section par section.",
         kind: "Gestion des dépenses, défi FigmaToCode",
         summary:
           "La page d'accueil d'un outil de gestion des dépenses d'entreprise, intégrée à partir d'un design Figma.",
@@ -91,6 +105,9 @@ export default {
         captions: ["Les avantages", "Les étapes", "Le gain de temps"],
       },
       monito: {
+        context: "Défi FigmaToCode",
+        need: "Passer d'une maquette Figma à une vraie boutique, dans laquelle on navigue et on choisit un animal.",
+        answer: "Un site React complet, avec un catalogue, des fiches détaillées et des composants réutilisables.",
         kind: "Adoption d'animaux, défi FigmaToCode",
         summary:
           "Une boutique pour adopter un animal de compagnie\u00a0: catalogue, fiches et navigation complète, d'après une maquette Figma.",
@@ -103,6 +120,9 @@ export default {
         captions: ["Le catalogue", "La fiche d'un animal", "L'appel à l'adoption"],
       },
       larishop: {
+        context: "Mon entreprise",
+        need: "Vendre mes articles sans dépendre seulement des messages et des réseaux sociaux.",
+        answer: "Une boutique où l'on parcourt le catalogue, remplit son panier et suit sa commande.",
         kind: "Ma boutique d'articles personnalisés",
         summary:
           "Ma propre boutique en ligne. J'y vends des articles personnalisés\u00a0: bijoux, cadeaux, textile, gourdes, articles pour bébé.",
@@ -119,14 +139,43 @@ export default {
     back: "Tous les projets",
     visit: "Ouvrir le site en ligne",
     code: "Lire le code",
+    context: "Contexte",
+    need: "Le besoin",
+    answer: "La réponse",
+    enlarge: "Agrandir",
+    close: "Fermer",
+    previousImage: "Image précédente",
+    nextImage: "Image suivante",
+    similar: "Un projet comme celui-ci\u00a0?",
+    similarAction: "En parler avec moi",
+    similarMessage: "Bonjour Larissa, j'aimerais discuter d'un projet proche de ",
     videoLabel: "Visite filmée du site",
     play: "Lire la vidéo",
     pause: "Mettre en pause",
     about: "Ce qu'il fallait réussir",
-    tools: "En bref",
+    tools: "Au programme",
     screens: "Le site en images",
     next: "Projet suivant",
     notFound: "Cette page n'existe pas.",
+  },
+  about: {
+    title: "À propos",
+    lead: "Je m'appelle Larissa, je suis développeuse au Bénin, et j'aime voir une idée devenir quelque chose qu'on utilise.",
+    text: [
+      "Je partage mon temps entre le code et ma boutique en ligne. L'un m'apprend à construire, l'autre à écouter les gens pour qui je construis.",
+      "Je suis rigoureuse, curieuse, et je préfère résoudre un vrai problème qu'ajouter une fonction de plus.",
+    ],
+    likesTitle: "Ce que j'aime",
+    likes: [
+      { id: "code", title: "Le front-end", text: "Soigner une interface jusqu'à ce qu'elle paraisse évidente." },
+      { id: "content", title: "La création de contenu", text: "Raconter, montrer, expliquer ce que je fais." },
+      { id: "shop", title: "Entreprendre", text: "Lancer des produits et faire vivre ma boutique, Lari SHOP." },
+    ],
+    nextTitle: "Ce que je veux apprendre",
+    next: [
+      { id: "security", title: "La cybersécurité", text: "J'aimerais poursuivre mes études dans ce domaine, pour créer des applications plus sûres." },
+      { id: "marketing", title: "Le marketing digital", text: "Une formation est dans mes projets, pour mieux faire connaître ce que je crée." },
+    ],
   },
   skills: {
     title: "Ce que je sais faire",
@@ -136,6 +185,31 @@ export default {
       "Et la suite\u00a0: mettre en ligne, puis vendre. Je crée et commercialise aussi mes propres produits numériques.",
     ],
     languages: "Je travaille en français, et en anglais à un niveau intermédiaire.",
+  },
+  services: {
+    title: "Services",
+    proof: "Voir un exemple",
+    items: {
+      app: { title: "Application web sur mesure", text: "Un outil pensé pour votre activité\u00a0: comptes, rôles, tableaux de bord, avec React et Laravel." },
+      shop: { title: "Boutique en ligne", text: "Catalogue, panier et suivi de commande. J'en tiens une moi-même." },
+      figma: { title: "De Figma au site", text: "Votre maquette devient un site fidèle, sur téléphone comme sur ordinateur." },
+      landing: { title: "Site vitrine ou page de vente", text: "Une présentation claire et rapide, qui donne envie de vous écrire." },
+      care: { title: "Maintenance et évolution", text: "Corrections, mises à jour et nouvelles fonctions pour un site déjà en ligne." },
+    },
+  },
+  work: {
+    title: "Comment travailler avec moi",
+    ways: [
+      { title: "Un projet complet", text: "Vous avez une idée ou un besoin. Nous fixons ensemble ce qu'il faut faire, puis je le réalise jusqu'à la mise en ligne.", ideal: "Pour un nouveau site, une boutique ou une refonte." },
+      { title: "Un renfort dans votre équipe", text: "Je rejoins votre équipe pour avancer sur le front-end ou sur Laravel, avec vos outils et vos habitudes.", ideal: "Pour une agence ou une équipe qui a trop à faire." },
+      { title: "Un suivi dans la durée", text: "Je garde votre site en forme\u00a0: corrections, mises à jour et améliorations au fil de vos besoins.", ideal: "Pour un site déjà en ligne." },
+    ],
+    customTitle: "Un projet sur mesure\u00a0?",
+    customText: "Décrivez-moi votre besoin en quelques lignes, même s'il est encore flou.",
+    byWhatsapp: "Décrire mon projet sur WhatsApp",
+    byEmail: "Envoyer un email",
+    message: "Bonjour Larissa, j'aimerais vous parler d'un projet sur mesure : ",
+    subject: "Un projet sur mesure",
   },
   journey: {
     title: "Parcours",
@@ -181,12 +255,19 @@ export default {
   },
   testimonials: {
     title: "Témoignages",
-    invite: "Nous avons travaillé ensemble\u00a0?",
-    inviteText:
-      "Racontez en quelques mots comment ça s'est passé. Avec votre accord, votre avis paraîtra ici.",
-    byWhatsapp: "Écrire sur WhatsApp",
-    byEmail: "Envoyer un email",
-    message: "Bonjour Larissa, voici mon témoignage pour votre portfolio : ",
+    invite: "Vous avez travaillé avec moi\u00a0?",
+    inviteText: "Votre retour aide les futurs clients à se décider. Je le publie ici, tel que vous l'avez écrit.",
+    leave: "Laisser un témoignage",
+    close: "Fermer",
+    name: "Votre nom",
+    role: "Votre rôle ou notre projet (facultatif)",
+    message: "Votre avis",
+    consent: "J'accepte que mon nom et mon avis soient publiés sur ce site.",
+    how: "Votre avis s'ouvre dans WhatsApp ou dans votre messagerie, il ne reste qu'à l'envoyer.",
+    byWhatsapp: "Envoyer par WhatsApp",
+    byEmail: "Envoyer par email",
+    intro: "Bonjour Larissa, voici mon témoignage pour votre portfolio.",
+    agreed: "J'accepte sa publication sur votre site.",
     subject: "Témoignage pour votre portfolio",
   },
   contact: {

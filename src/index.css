@@ -167,6 +167,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--light);
+    opacity: var(--glow);
     mask-image: radial-gradient(circle closest-side, #000 88%, transparent);
     transform: translate(
         calc(var(--x) * 1vw - 50%),
@@ -175,6 +176,7 @@
       scale(var(--size));
     transition:
       transform 1.1s cubic-bezier(0.6, 0, 0.15, 1),
+      opacity 0.9s ease,
       background-color 0.9s ease;
   }
 
@@ -395,6 +397,86 @@
     font-size: 2.6em;
   }
 
+  /* ── Services ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-column: span 2;
+    padding: 1.75rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    border-radius: 1.25rem;
+    background: var(--ground);
+    transition: border-color 0.2s;
+  }
+
+  .service:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .service:has(a):hover {
+    border-color: var(--ink);
+  }
+
+  .service h3 {
+    margin-top: 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  .service p {
+    max-width: 32rem;
+    margin-block: 0.5rem 1.25rem;
+    color: color-mix(in srgb, var(--ink) 85%, transparent);
+  }
+
+  .service a {
+    width: fit-content;
+    margin-top: auto;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  /* Toute la carte est cliquable. */
+  .service a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  /* ── Fenêtres : témoignage et image agrandie ── */
+  .dialog {
+    margin: auto;
+    border-radius: 1.75rem;
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .dialog::backdrop {
+    background: rgb(15 4 10 / 0.8);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+    border-radius: 0.85rem;
+    background: transparent;
+  }
+
   /* ── Page d'un projet ── */
   .text-link,
   .footer-link {
@@ -411,6 +493,24 @@
 
   .footer-link:hover {
     text-decoration-color: currentColor;
+  }
+
+  .project-facts {
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+
+  .project-facts > div {
+    padding-block: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+
+  .project-facts dt {
+    opacity: 0.85;
+  }
+
+  .project-facts dd {
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 
   .gallery {
@@ -430,9 +530,6 @@
   .gallery figcaption {
     width: fit-content;
     margin-top: 0.75rem;
-    padding: 0.2rem 0.9rem;
-    border-radius: 99px;
-    background: var(--ground);
   }
 
   .gallery-1 {
@@ -479,7 +576,7 @@
     display: flex;
   }
 
-  @media (max-width: 63.99rem) {
+  @media (max-width: 79.99rem) {
     .nav-links {
       display: none;
       position: absolute;
@@ -541,6 +638,7 @@
       translate: -50% -54%;
       border-radius: 50%;
       background: var(--light);
+      opacity: 0.6;
       mask-image: radial-gradient(circle closest-side, #000 88%, transparent);
     }
 
@@ -559,6 +657,15 @@
       width: min(84vw, 48svh);
       margin: 0 auto;
       padding-top: 5.5rem;
+    }
+
+    .service,
+    .service:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+
+    .service:last-child {
+      grid-column: span 6;
     }
 
     .skills {
@@ -628,6 +735,11 @@
   }
 
   @media (max-width: 39.99rem) {
+    .service,
+    .service:nth-child(-n + 2) {
+      grid-column: span 6;
+    }
+
     .skill-field {
       aspect-ratio: 100 / 150;
     }

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
+import Gallery from "../components/Gallery";
 import Navbar from "../components/Navbar";
 import ProjectVideo from "../components/ProjectVideo";
-import Spotlight from "../components/Spotlight";
 import { usePreferences } from "../context/preferences.js";
-import { projects } from "../data/index.js";
+import { projects, whatsappUrl } from "../data/index.js";
 
 export default function ProjectPage() {
   const { id } = useParams();
@@ -19,7 +19,6 @@ export default function ProjectPage() {
   if (!project) {
     return (
       <>
-        <Spotlight theme={{ ...projects[0].theme, night: "#1f0a15", day: "#ffe8ec" }} />
         <Navbar />
         <main id="contenu" className="page min-h-[80svh] pt-40">
           <h1 className="section-title">{t.project.notFound}</h1>
@@ -36,21 +35,20 @@ export default function ProjectPage() {
 
   return (
     <>
-      <Spotlight theme={{ ...project.theme, x: 100, y: 0, size: 0.55 }} />
       <Navbar section="projets" />
-      <main id="contenu" key={id} className="page pt-28 pb-24">
+      <main id="contenu" key={id} className="page pt-28 pb-20">
         <Link to="/#projets" className="text-link">
           {t.project.back}
         </Link>
 
-        <div className="mt-8 grid items-end gap-x-14 gap-y-6 lg:grid-cols-[1.1fr_1fr]">
+        <header className="mt-8 grid items-start gap-x-20 gap-y-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <h1 className="section-title">{project.title}</h1>
-            <p className="mt-3 text-xl font-semibold">{text.kind}</p>
-          </div>
-          <div>
-            <p className="text-lg">{text.summary}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="mt-3 text-xl font-semibold text-accent">
+              {text.kind}
+            </p>
+            <p className="mt-6 max-w-[40rem] text-xl">{text.summary}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href={project.demoUrl}
                 target="_blank"
@@ -71,66 +69,67 @@ export default function ProjectPage() {
               )}
             </div>
           </div>
-        </div>
+
+          <dl className="project-facts">
+            <div>
+              <dt>{t.project.context}</dt>
+              <dd>{text.context}</dd>
+            </div>
+            <div>
+              <dt>{t.project.tools}</dt>
+              <dd>{text.tech.join(", ")}</dd>
+            </div>
+          </dl>
+        </header>
 
         <ProjectVideo project={project} />
 
-        <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-[2fr_1fr]">
-          <section>
-            <h2 className="block-title">{t.project.about}</h2>
-            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg">
-              {text.points.map((point) => (
-                <li key={point} className="max-w-[42rem]">
-                  {point}
-                </li>
-              ))}
-            </ul>
+        <div className="mt-16 grid gap-4 md:grid-cols-2">
+          <section className="rounded-[1.75rem] border border-ink/30 p-7 md:p-9">
+            <h2 className="block-title">{t.project.need}</h2>
+            <p className="mt-4 text-lg">{text.need}</p>
           </section>
-          <section>
-            <h2 className="block-title">{t.project.tools}</h2>
-            <ul className="mt-5 space-y-1.5 text-lg">
-              {text.tech.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
+          <section className="rounded-[1.75rem] bg-ink p-7 text-ground md:p-9">
+            <h2 className="block-title">{t.project.answer}</h2>
+            <p className="mt-4 text-lg">{text.answer}</p>
           </section>
         </div>
 
-        <section className="mt-20">
-          <h2 className="block-title">{t.project.screens}</h2>
-          <div className="gallery">
-            {text.captions.map((caption, i) => (
-              <figure key={caption} className={`gallery-${i + 1}`}>
-                <img
-                  src={`/img/projets/${id}-d${i + 1}.webp`}
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  alt={`${project.title}, ${t.projects.onDesktop}`}
-                />
-                <figcaption>{caption}</figcaption>
-              </figure>
+        <section className="mt-16">
+          <h2 className="block-title">{t.project.about}</h2>
+          <ul className="mt-6 grid gap-x-14 gap-y-6 text-lg md:grid-cols-2">
+            {text.points.map((point) => (
+              <li key={point} className="border-t border-ink/30 pt-4">
+                {point}
+              </li>
             ))}
-            {[1, 2].map((n) => (
-              <figure key={n} className={`gallery-phone gallery-phone-${n}`}>
-                <img
-                  src={`/img/projets/${id}-m${n}.webp`}
-                  width="600"
-                  height="1298"
-                  loading="lazy"
-                  alt={`${project.title}, ${t.projects.onPhone}`}
-                />
-              </figure>
-            ))}
-          </div>
+          </ul>
         </section>
 
-        <nav className="mt-20 border-t border-ink/30 pt-8">
-          <p>{t.project.next}</p>
-          <Link to={`/projets/${next.id}`} className="next-project">
-            {next.title}
-          </Link>
-        </nav>
+        <section className="mt-20">
+          <h2 className="block-title">{t.project.screens}</h2>
+          <Gallery project={project} captions={text.captions} />
+        </section>
+
+        <div className="mt-24 flex flex-wrap items-end justify-between gap-x-16 gap-y-10 border-t border-ink/30 pt-10">
+          <div>
+            <h2 className="block-title">{t.project.similar}</h2>
+            <a
+              href={whatsappUrl(`${t.project.similarMessage}${project.title}.`)}
+              target="_blank"
+              rel="noreferrer"
+              className="button button-full mt-5"
+            >
+              {t.project.similarAction}
+            </a>
+          </div>
+          <nav aria-label={t.project.next}>
+            <p>{t.project.next}</p>
+            <Link to={`/projets/${next.id}`} className="next-project">
+              {next.title}
+            </Link>
+          </nav>
+        </div>
       </main>
     </>
   );
