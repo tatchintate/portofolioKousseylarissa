@@ -159,7 +159,7 @@ export default {
     notFound: "Cette page n'existe pas.",
   },
   about: {
-    photo: "Larissa Koussey, lunettes rondes et veste de sport, dans une lumière rose",
+    photo: "Larissa Koussey, bonnet beige et haut à motifs noirs et blancs, sur fond rose clair",
     title: "À propos",
     lead: "Je m'appelle Larissa, je suis développeuse au Bénin, et j'aime voir une idée devenir quelque chose qu'on utilise.",
     text: [

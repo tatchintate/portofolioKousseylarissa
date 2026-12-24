@@ -29,9 +29,9 @@ export default function About() {
           {about.title}
         </h2>
         <img
-          src="/img/larissa-portrait.webp"
-          width="617"
-          height="800"
+          src="/img/larissa-apropos.webp"
+          width="800"
+          height="1038"
           loading="lazy"
           alt={about.photo}
           className="about-photo"

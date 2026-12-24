@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import BackToTop from "./components/BackToTop";
 import Footer from "./components/Footer";
 import { usePreferences } from "./context/preferences.js";
 import { usePointerDrift } from "./hooks/usePointerDrift";
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="*" element={<ProjectPage />} />
       </Routes>
       <Footer />
+      <BackToTop />
     </>
   );
 }

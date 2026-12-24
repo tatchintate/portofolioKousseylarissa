@@ -159,7 +159,7 @@ export default {
     notFound: "This page doesn't exist.",
   },
   about: {
-    photo: "Larissa Koussey in round glasses and a track jacket, in pink light",
+    photo: "Larissa Koussey in a beige beanie and a black and white patterned top, on a light pink background",
     title: "About",
     lead: "I'm Larissa, a developer in Benin, and I love seeing an idea become something people use.",
     text: [
