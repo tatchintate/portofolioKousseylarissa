@@ -7,6 +7,7 @@
   --ground: var(--dark);
   --ink: var(--pale);
   --accent: #ff8fa8;
+  --band: #3b1228;
   color-scheme: dark;
 }
 
@@ -14,6 +15,7 @@
   --ground: var(--pale);
   --ink: var(--dark);
   --accent: #a81f45;
+  --band: #fffafb;
   color-scheme: light;
 }
 
@@ -73,16 +75,7 @@
 
   /* À propos et compétences : un fond à part. */
   .band {
-    --ground: #3b1228;
-  }
-
-  /* Évite un filet visible à la jonction des deux sections. */
-  .band + .band {
-    margin-top: -1px;
-  }
-
-  :root[data-mode="light"] .band {
-    --ground: #fffafb;
+    --ground: var(--band);
   }
 
   .skip-link {
@@ -359,6 +352,16 @@
     border-radius: 50% / clamp(3rem, 9vw, 9rem);
     margin-inline: -4vw;
     padding-inline: 4vw;
+  }
+
+  /* Le fond d'« À propos », juste après, remplit les coins sous la courbe. */
+  .journey::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: clamp(3rem, 9vw, 9rem);
+    background: var(--band);
   }
 
   :root[data-mode="light"] .journey {

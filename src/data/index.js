@@ -46,11 +46,11 @@ export const profile = {
 
 /** Sections du menu et du pied de page. `text` renvoie à `nav` dans fr.js et en.js. */
 export const sections = [
-  { id: "apropos", text: "about" },
   { id: "competences", text: "skills" },
   { id: "projets", text: "projects" },
   { id: "services", text: "services" },
   { id: "parcours", text: "journey" },
+  { id: "apropos", text: "about" },
   { id: "temoignages", text: "testimonials" },
   { id: "contact", text: "contact" },
 ];

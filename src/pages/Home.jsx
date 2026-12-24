@@ -52,12 +52,12 @@ export default function Home() {
       <Navbar section={NAV_SECTION[stage] ?? stage} />
       <main id="contenu">
         <Hero />
-        <About />
         <Skills />
         <Projects view={view} onViewChange={setView} stage={stage} />
         <Services />
         <WorkWithMe />
         <Journey />
+        <About />
         <Testimonials />
         <Contact />
       </main>
