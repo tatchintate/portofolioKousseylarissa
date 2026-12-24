@@ -206,7 +206,7 @@ export default {
     ],
     customTitle: "Un projet sur mesure\u00a0?",
     customText: "Décrivez-moi votre besoin en quelques lignes, même s'il est encore flou.",
-    byWhatsapp: "Décrire mon projet sur WhatsApp",
+    byWhatsapp: "Écrire sur WhatsApp",
     byEmail: "Envoyer un email",
     message: "Bonjour Larissa, j'aimerais vous parler d'un projet sur mesure : ",
     subject: "Un projet sur mesure",

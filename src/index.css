@@ -168,6 +168,28 @@
     color: var(--ground);
   }
 
+  /* Deux boutons de même largeur : côte à côte, ou empilés sur téléphone. */
+  .action-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .action-pair .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  @media (max-width: 39.99rem) {
+    .action-pair {
+      grid-template-columns: 1fr;
+      width: 100%;
+    }
+  }
+
   /* ── Projecteur ── */
   .spotlight-room {
     position: fixed;
@@ -477,6 +499,48 @@
     border-radius: inherit;
   }
 
+  /* ── Comment travailler avec moi : colonnes, ou cartes comme les services sur téléphone ── */
+  .way {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .way-ideal {
+    margin-top: 0.75rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 47.99rem) {
+    .work-title {
+      font-size: clamp(1.55rem, 7.4vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .way {
+      padding: 1.75rem;
+      border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+      border-radius: 1.25rem;
+    }
+
+    .way .block-title {
+      font-family: var(--font-sans);
+      font-size: 1.35rem;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: normal;
+    }
+
+    .way p {
+      margin-top: 0.5rem;
+    }
+
+    .way .way-ideal {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    }
+  }
+
   /* ── Fenêtres : témoignage et image agrandie ── */
   .dialog {
     margin: auto;
@@ -779,6 +843,22 @@
     .skill-s {
       --d: 25cqw;
     }
+  }
+}
+
+/* ── Téléphone : textes justifiés et de même taille ──
+   Hors des @layer pour passer devant les tailles de Tailwind. */
+@media (max-width: 39.99rem) {
+  main :is(p, blockquote, ul.text-lg > li) {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Les phrases en gras (accroche, dates, métier) gardent leur taille. */
+  main
+    :is(p, blockquote, ul.text-lg > li):not(.font-semibold, .font-display) {
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 }
 

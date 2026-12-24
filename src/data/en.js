@@ -206,7 +206,7 @@ export default {
     ],
     customTitle: "A custom project?",
     customText: "Describe what you need in a few lines, even if it's still vague.",
-    byWhatsapp: "Describe my project on WhatsApp",
+    byWhatsapp: "WhatsApp me",
     byEmail: "Send an email",
     message: "Hello Larissa, I'd like to talk to you about a custom project: ",
     subject: "A custom project",
