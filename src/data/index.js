@@ -235,10 +235,6 @@ export const projects = [
   },
 ];
 
-// Vrais témoignages uniquement. Tant que la liste est vide, la section invite à en laisser un.
-// Chaque avis reste dans sa langue d'origine : { name: "Prénom Nom", role: "Poste", lang: "fr", quote: "…" }
-export const testimonials = [];
-
 const whatsapp = "https://wa.me/2290153934771";
 
 export const contacts = [

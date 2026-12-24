@@ -24,9 +24,9 @@ const THEMES = {
   services: { ...ROSE, x: 100, y: 50, size: 0.6, glow: 0 },
   collaborer: { ...ROSE, x: 102, y: 100, size: 0.7, glow: 0.28 },
   competences: { ...ROSE, x: 90, y: 50, size: 0.6, glow: 0 },
-  parcours: { ...ROSE, x: 50, y: 100, size: 1, glow: 0.28 },
-  temoignages: { ...ROSE, x: 96, y: 60, size: 0.8, glow: 0.28 },
-  contact: { ...ROSE, x: 88, y: 40, size: 0.9, glow: 0.28 },
+  parcours: { ...ROSE, x: 50, y: 100, size: 1, glow: 0 },
+  temoignages: { ...ROSE, x: 96, y: 60, size: 0.8, glow: 0 },
+  contact: { ...ROSE, x: 88, y: 40, size: 0.9, glow: 0 },
   ...Object.fromEntries(projects.map(({ id, theme }) => [id, theme])),
 };
 
