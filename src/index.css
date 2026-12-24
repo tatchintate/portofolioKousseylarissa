@@ -370,6 +370,37 @@
     --accent: #ff8fa8;
   }
 
+  /* ── À propos ── */
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .about-photo {
+    grid-area: 1 / 2 / span 2;
+    justify-self: end;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    border-radius: 1.75rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .about-intro {
+      display: block;
+    }
+
+    .about-photo {
+      max-width: none;
+      aspect-ratio: 1 / 1.1;
+      object-fit: cover;
+      object-position: 50% 25%;
+      margin-block: 1.75rem;
+    }
+  }
+
   /* ── Compétences ── */
   .skills {
     display: grid;

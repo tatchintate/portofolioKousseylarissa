@@ -24,16 +24,28 @@ export default function About() {
       aria-labelledby="apropos-titre"
       className="page band pt-24 pb-20"
     >
-      <h2 id="apropos-titre" className="section-title">
-        {about.title}
-      </h2>
-      <p className="mt-6 max-w-[46rem] text-2xl leading-snug font-semibold md:text-3xl">
-        {about.lead}
-      </p>
-      <div className="mt-6 grid max-w-[64rem] gap-x-12 gap-y-4 text-lg md:grid-cols-2">
-        {about.text.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
+      <div className="about-intro">
+        <h2 id="apropos-titre" className="section-title">
+          {about.title}
+        </h2>
+        <img
+          src="/img/larissa-portrait.webp"
+          width="617"
+          height="800"
+          loading="lazy"
+          alt={about.photo}
+          className="about-photo"
+        />
+        <div>
+          <p className="text-2xl leading-snug font-semibold md:text-3xl">
+            {about.lead}
+          </p>
+          <div className="mt-6 max-w-[38rem] space-y-4 text-lg">
+            {about.text.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-2">
